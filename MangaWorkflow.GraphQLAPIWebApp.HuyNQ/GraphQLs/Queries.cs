@@ -1,0 +1,23 @@
+﻿using MangaWorkflow.Entities.HuyNQ.Models;
+using MangaWorkflow.Services.HuyNQ;
+using MangaWorkflow.Services.HuyNQ.DTOs.Chapter;
+using Mapster;
+
+namespace MangaWorkflow.GraphQLAPIWebApp.HuyNQ.GraphQLs;
+
+public class Queries
+{
+    private readonly IChapterHuyNqService _chapterHuyNqService;
+
+    public Queries(IChapterHuyNqService chapterHuyNqService) => _chapterHuyNqService = chapterHuyNqService;
+
+    public async Task<List<ChapterHuyNq>> GetAllAsync()
+        => await _chapterHuyNqService.GetAllAsync() ?? throw new Exception("No data found");
+
+    public async Task<ChapterGetByIdResponse> GetByIdAsync(int id)
+        => await _chapterHuyNqService.GetByIdAsync(id)
+            ?? throw new Exception($"No data found for id: {id}");
+
+    public async Task<List<ChapterHuyNq>> SearchAsync(ChapterSearchRequest request)
+        => await _chapterHuyNqService.SearchAsync(request) ?? throw new Exception("No data found");
+}
