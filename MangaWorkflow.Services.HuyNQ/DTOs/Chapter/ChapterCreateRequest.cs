@@ -4,7 +4,7 @@ namespace MangaWorkflow.Services.HuyNQ.DTOs.Chapter;
 
 public class ChapterCreateRequest
 {
-    [Range(1, int.MaxValue, ErrorMessage = "ChapterMetaHuynqId must be a positive number.")]
+    [Range(1, int.MaxValue, ErrorMessage = "ChapterMetaHuynqId phải là số dương.")]
     public int? ChapterMetaHuynqId { get; set; }
 
     [Required(ErrorMessage = "Title is required.")]
